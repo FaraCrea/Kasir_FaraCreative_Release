@@ -20,5 +20,8 @@ Repo **[2/5]** dari ekosistem Kasir Fara Creative — tempat **rilis APK** diter
 ## Kenapa repo ini publik
 Supaya cek-update dan download APK di HP tidak perlu token sama sekali. Ini aman karena **Android sendiri menolak install APK kalau tanda tangan (signature) beda** dari yang sudah terpasang — jadi walau repo publik, orang lain tidak bisa menyelundupkan APK palsu lewat sini untuk menimpa instalasi yang sudah ada.
 
+## Arsitektur data aplikasi (ringkas)
+Aplikasi ini **lokal dulu, baru Firebase**: tiap transaksi ditulis ke SQLite di HP itu juga (instant, tetap jalan offline), baru disinkronkan ke Firestore di belakang layar supaya cabang lain ikut dapat update-nya. Detail lengkap (kenapa bukan langsung ke cloud, cara tangani konflik antar-HP, dll) ada di README source code, bukan di sini.
+
 ## Project terkait
-- Source code aplikasi: [Kasir_FaraCreative](https://github.com/FaraCrea/Kasir_FaraCreative) (privat) — lihat `CLAUDE.md` di situ untuk peta lengkap 5 repo yang dipakai ekosistem ini.
+- Source code aplikasi: [Kasir_FaraCreative](https://github.com/FaraCrea/Kasir_FaraCreative) (privat) — lihat `README.md` & `CLAUDE.md` di situ untuk arsitektur lengkap dan peta 5 repo yang dipakai ekosistem ini.
